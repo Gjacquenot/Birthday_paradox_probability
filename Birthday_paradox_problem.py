@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 #
 # Script to generate in English and French, graphs for the
 # birthday problem.
@@ -30,48 +30,57 @@
 # Guillaume Jacquenot
 # 2012/12/16
  
-from pylab import *
+import matplotlib.pyplot as plt
 import numpy as np
- 
+
+
 def makePlot(
-        generateEnglishPlot = True,
-        outputFilename = r'Birthday_paradox.svg',
-        useYLogScale = False):
-    N=91
+        generateEnglishPlot=True,
+        outputFilename='Birthday_paradox.svg',
+        useYLogScale=False):
+    N = 91
     n = np.arange(float(N))
-    pbar=np.exp(-n* (n-1) / (2.0*365.0))
-    p=1.0-pbar
- 
-    n05 = 0.5*(1.0+np.sqrt(1-8.0*365.0*np.log(1.0-0.5)))
-    plot([n05,n05],[0.0,0.5],c='k', linestyle='--')
-    plot([0.0,n05],[0.5,0.5],c='k', linestyle='--')
-    text(23.5,0.02,' ~23')
+    pbar = np.exp(-n * (n - 1) / (2.0 * 365.0))
+    p = 1.0 - pbar
+
     if generateEnglishPlot:
-        plot(n,p   ,c='r',label = unicode('Probability of a pair', 'utf8'))
-        plot(n,pbar,c='b',label = unicode('Probability of no matching pair', 'utf8'))
+        label_p = 'Probability of a pair'
+        label_pbar = 'Probability of no matching pair'
+        label_x = 'Number of people'
+        label_y = 'Probability'
     else:
-        plot(n,p   ,c='r',label = unicode('Probabilité de coïncidence', 'utf8'))
-        plot(n,pbar,c='b',label = unicode('Probabilité de non-coïncidence', 'utf8'))
- 
-    legend(loc='right')
-    xlim(0, N)
+        label_p = 'Probabilité de coïncidence'
+        label_pbar = 'Probabilité de non-coïncidence'
+        label_x = 'Nombre de personnes'
+        label_y = 'Probabilité'
+
+    fig, ax = plt.subplots()
+    n05 = 0.5 * (1.0 + np.sqrt(1 - 8.0 * 365.0 * np.log(1.0 - 0.5)))
+    ax.plot([n05, n05], [0.0, 0.5], c='k', linestyle='--')
+    ax.plot([0.0, n05], [0.5, 0.5], c='k', linestyle='--')
+    ax.text(23.5, 0.02, ' ~23')
+    ax.plot(n, p, c='r', label=label_p)
+    ax.plot(n, pbar, c='b', label=label_pbar)
+
+    ax.legend(loc='right')
+    ax.set_xlim(0, N)
     if useYLogScale:
-        ylim(1e-6, 1)
-        ax = gca()
+        ax.set_ylim(1e-6, 1)
         ax.set_yscale('log')
     else:
-        ylim(0, 1)
-        yticks([0.0,0.2,0.4,0.5,0.6,0.8,1.0])
-    xticks(range(0, N, 10))
-    grid(True, ls='-', c='#a0a0a0')
-    if generateEnglishPlot:
-        xlabel('Number of people')
-        ylabel('Probability')
-    else:
-        xlabel('Nombre de personnes')
-        ylabel(unicode('Probabilité', 'utf8'))
-    savefig(outputFilename)
-    show()
- 
-makePlot(generateEnglishPlot = True, outputFilename = r'Birthday_paradox.svg')
-makePlot(generateEnglishPlot = False, outputFilename = r'Paradoxe_anniversaire.svg')
+        ax.set_ylim(0, 1)
+        ax.set_yticks([0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0])
+    ax.set_xticks(range(0, N, 10))
+    ax.grid(True, ls='-', c='#a0a0a0')
+    ax.set_xlabel(label_x)
+    ax.set_ylabel(label_y)
+    fig.savefig(outputFilename)
+    plt.show()
+    plt.close(fig)
+
+
+if __name__ == '__main__':
+    makePlot(generateEnglishPlot=True,
+             outputFilename='Birthday_paradox.svg')
+    makePlot(generateEnglishPlot=False,
+             outputFilename='Paradoxe_anniversaire.svg')
